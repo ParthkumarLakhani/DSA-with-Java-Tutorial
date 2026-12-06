@@ -101,6 +101,7 @@ public class LogicalPrograms {
         return list;
     }
 
+    // do once again
     public int reverseNum(int num){
 
         int reverseNum = 0;
@@ -120,6 +121,7 @@ public class LogicalPrograms {
         return num;
     }
 
+    //do once again
     public boolean isNumArmStrong(int num){
         // 153 -> cub of every digit in addition.
         // 1^3 + 5^3 + 3^3 = 153
@@ -129,8 +131,17 @@ public class LogicalPrograms {
         return isArmStrong;
     }
 
-    public int secondHighestNumFromArray(){
-        return 10;
+    public int secondHighestNumFromArray(int[] ary){
+        for (int i = 0; i <= ary.length - 1 ; i++) {
+            for (int j = 0; j <= ary.length - 2 ; j++) {
+                if (ary[j] > ary[j+1]){
+                    int temp = ary[j+1];
+                    ary[j+1] = ary[j];
+                    ary[j] = temp;
+                }
+            }
+        }
+        return ary[1];
     }
 
 
