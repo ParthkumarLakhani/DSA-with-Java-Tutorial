@@ -1,5 +1,6 @@
 package com.dsaWithJava.dsa.loops_02;
 
+import java.sql.Struct;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -23,11 +24,28 @@ public class LogicalPrograms {
         return isPrime;
 
         // why 0 is not prime ? -> by mathematical definition, prime numbers must be positive integers greater than 1.
-        // Because zero is not greater than 1, it cannot be considered prime.
+        // Because zero is not greater than 1, it cannot be considered prime. other zero has many divisors.
 
         // why 1 is not prime ? -> a prime number must have exactly two distinct positive divisors: 1 and itself.
         // Since 1 is only divisible by 1, it has only one divisor, making it a unique category called a unit.
 
+    }
+
+    public boolean isCompositeNumber(int number){
+        //more than two factor, +integer. and greater than 1.
+        int num = 2;
+        boolean isComposite = false;
+
+        while(num<number){
+            if(number%num == 0){
+                isComposite = true;
+                break;
+            }else {
+                num++;
+            }
+        }
+
+        return isComposite;
     }
 
     public ArrayList<Integer> fibonacciSeries(int num){
