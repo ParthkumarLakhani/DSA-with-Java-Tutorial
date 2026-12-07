@@ -154,11 +154,49 @@ public class BinaryProblems {
     }
 
     // leet code 34
-    public ArrayList<Integer> elementPosition(){
+    /*
+    This is finite ary
+    and what is ary is infinite, please also do that one
+     */
+    public int[] elementPosition(int[] ary, int target, boolean findFirstIndex){
 
-        ArrayList<Integer> list = new ArrayList<>(10);
+        int[] ans = {-1,-1};
 
+        ans[0] = getIndex(ary,target,findFirstIndex);
+        if(ans[0] != -1){
+            ans[1] = getIndex(ary,target,findFirstIndex);
+        }
 
-        return list;
+        return ans;
     }
+
+    public int getIndex(int[] ary, int target, boolean findFirstIndex){
+
+        int ans = -1;
+
+        int firstPointer = 0;
+        int lastPointer = ary.length - 1;
+
+        while(firstPointer<=lastPointer){
+            int middlePointer = (firstPointer + lastPointer) / 2;
+
+            if(ary[middlePointer] > target){
+                lastPointer = middlePointer - 1;
+            }
+            if(ary[middlePointer] < target){
+                firstPointer = middlePointer + 1;
+            }
+            if(ary[middlePointer] == target){
+                ans = middlePointer;
+                if(findFirstIndex){
+                    lastPointer = middlePointer - 1;
+                }else {
+                    firstPointer = middlePointer + 1;
+                }
+            }
+        }
+
+        return ans;
+    }
+
 }
