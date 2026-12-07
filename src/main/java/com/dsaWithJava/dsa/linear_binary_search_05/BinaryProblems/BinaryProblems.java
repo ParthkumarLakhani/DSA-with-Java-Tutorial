@@ -199,5 +199,36 @@ public class BinaryProblems {
     }
 
     // find position of an element in a sorted array of infinite numbers
+    public int getPosition(int[] ary, int target){
+        int start = 0;
+        int end = 1;
+
+        while (target > ary[end]){
+            int newStart = end + 1;
+            end = end + (end-start+1) * 2;
+            start = newStart;
+        }
+
+        return getIndex( ary, target, start, end);
+    }
+
+    public int getIndex(int[] ary, int target, int start, int end){
+
+        while(start<=end){
+            int mid = (start+end)/2;
+            if(ary[mid] > target){
+                end = mid - 1;
+            }
+            if(ary[mid] < target){
+                start = mid + 1;
+            }
+            if(ary[mid] == target){
+                return mid;
+            }
+        }
+
+        return -1;
+    }
+
 
 }
