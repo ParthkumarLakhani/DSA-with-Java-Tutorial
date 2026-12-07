@@ -231,4 +231,24 @@ public class BinaryProblems {
     }
 
 
+    //LeetCode 852
+    public int peakMountain(int[] ary){
+
+        int max = ary[0];
+        int index = 0;
+
+        for (int i = 0; i<= ary.length - 1; i++){
+            if(ary[i]>=max){
+                max= ary[i];
+                index = i;
+            }
+        }
+
+        return index;
+    }
+
+    //LeetCode 852 -> log n
+
+
+
 }

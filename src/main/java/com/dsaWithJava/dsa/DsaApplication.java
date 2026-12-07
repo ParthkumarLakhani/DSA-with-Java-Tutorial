@@ -12,8 +12,7 @@ public class DsaApplication {
 
 		DsaApplication dsa = new DsaApplication();
 
-		int[] ary = {2,3,4,5,6,55,66,77,88,99,100,110,111,120,130,140,150,160};
-		int target = 20;
+		int[] ary = {0,10,5,2};
 
 	}
 
