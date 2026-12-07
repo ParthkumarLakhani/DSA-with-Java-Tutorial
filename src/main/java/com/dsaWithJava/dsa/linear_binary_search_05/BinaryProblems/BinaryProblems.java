@@ -156,7 +156,6 @@ public class BinaryProblems {
     // leet code 34
     /*
     This is finite ary
-    and what is ary is infinite, please also do that one
      */
     public int[] elementPosition(int[] ary, int target, boolean findFirstIndex){
 
@@ -198,5 +197,7 @@ public class BinaryProblems {
 
         return ans;
     }
+
+    // find position of an element in a sorted array of infinite numbers
 
 }
