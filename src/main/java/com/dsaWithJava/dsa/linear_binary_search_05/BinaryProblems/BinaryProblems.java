@@ -154,9 +154,6 @@ public class BinaryProblems {
     }
 
     // leet code 34
-    /*
-    This is finite ary
-     */
     public int[] elementPosition(int[] ary, int target, boolean findFirstIndex){
 
         int[] ans = {-1,-1};
@@ -230,7 +227,6 @@ public class BinaryProblems {
         return -1;
     }
 
-
     //LeetCode 852
     public int peakMountain(int[] ary){
 
@@ -278,6 +274,76 @@ public class BinaryProblems {
         //you can return start or end cuz both are equal
         return start;
     }
+
+    //LeetCode 1095
+    public int findMountainArray(int target, int[] mountainArr) {
+
+        int firstIndex = -1;
+
+        ArrayList<Integer> firstOccurrenceList = new ArrayList<>();
+
+        for (int i = 0; i <= mountainArr.length - 1; i++) {
+            if (mountainArr[i] == target){
+                firstOccurrenceList.add(i);
+            }
+        }
+
+        if (!firstOccurrenceList.isEmpty()){
+            firstIndex = firstOccurrenceList.getFirst();
+        }
+
+        return firstIndex;
+    }
+
+    //LeetCode 1095 optimized
+    public int findInMountainArray(int target, int[] mountainArr) {
+        /*
+        Find peak element
+        search in the left side ary
+        if element not found then search right side
+         */
+
+        int peakElement = peakIndexInMountainArray(mountainArr);
+        int firstElement = binarySearchOrderAgonist(mountainArr,target,0,peakElement);
+
+        if(firstElement != -1){
+            return firstElement;
+        }
+
+        return  binarySearchOrderAgonist(mountainArr,target,peakElement+1,mountainArr.length -1);
+    }
+
+    //orderAgnosticBinarySearch
+    public int binarySearchOrderAgonist(int[] ary, int target, int start, int end){
+
+        boolean isAsc = ary[start] < ary[end];
+
+        while (start <= end){
+            int mid = start + ( end - start) / 2;
+
+            if(target == ary[mid]){
+                return mid;
+            }
+
+            if(isAsc){
+                if(ary[mid] > target){
+                    end = mid - 1;
+                } else if (ary[mid] < target) {
+                    start = mid + 1;
+                }
+            }else {
+                if(ary[mid] > target){
+                    start = mid + 1;
+                } else if (ary[mid] < target) {
+                    end = mid - 1;
+                }
+            }
+
+        }
+
+        return -1;
+    }
+
 
 
 }
