@@ -118,7 +118,8 @@ public class BinaryProblems {
 
         return ary[firstPointer % len] ;
     }
- 
+
+
     //leet code 34 brute force
     public ArrayList<Integer> elementFirstAndLastPosition(){
 
@@ -195,6 +196,7 @@ public class BinaryProblems {
         return ans;
     }
 
+
     // find position of an element in a sorted array of infinite numbers
     public int getPosition(int[] ary, int target){
         int start = 0;
@@ -226,6 +228,7 @@ public class BinaryProblems {
 
         return -1;
     }
+
 
     //LeetCode 852
     public int peakMountain(int[] ary){
@@ -274,6 +277,7 @@ public class BinaryProblems {
         //you can return start or end cuz both are equal
         return start;
     }
+
 
     //LeetCode 1095
     public int findMountainArray(int target, int[] mountainArr) {
@@ -339,6 +343,77 @@ public class BinaryProblems {
                 }
             }
 
+        }
+
+        return -1;
+    }
+
+
+    //LeetCode 33
+    public int getSearch(int[] nums, int target) {
+
+        for (int i = 0; i <= nums.length - 1 ; i++) {
+            if (target == nums[i]){
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    //LeetCode 33 optimized
+    public int search(int[] nums, int target){
+        int pivot = getPivot(nums);
+
+        //if you don't find the pivot, it means the array is not rotated
+        if(pivot == -1){
+            return binarySearch(nums,target, 0, nums.length - 1);
+        }
+
+        //if pivot is found, you have found 2 asc sorted ary
+        if(nums[pivot] == target){
+            return pivot;
+        }
+        if(target >= nums[0]){
+            return binarySearch(nums,target,0,pivot-1);
+        }
+
+        return binarySearch(nums,target,pivot+1,nums.length-1);
+    }
+
+    public int binarySearch(int[] nums, int target, int start, int end){
+        while(start <= end){
+            int mid  = (start + end)/2;
+
+            if(nums[mid] > target){
+                end = mid - 1;
+            } else if (target > nums[mid]) {
+                start = mid + 1;
+            }else {
+                return mid;
+            }
+        }
+        return -1;
+    }
+
+    public int getPivot(int[] nums) {
+
+        int start = 0;
+        int end = nums.length - 1;
+
+        while(start <= end){
+            int mid = (start + end) / 2;
+
+            if(mid < end && nums[mid] > nums[mid+1]){
+                return mid;
+            }
+            if(mid >start && nums[mid-1] > nums[mid]){
+                return mid - 1;
+            }
+            if (nums[start] >= nums[mid]){
+                end = mid - 1;
+            }else {
+                start = mid + 1;
+            }
         }
 
         return -1;
