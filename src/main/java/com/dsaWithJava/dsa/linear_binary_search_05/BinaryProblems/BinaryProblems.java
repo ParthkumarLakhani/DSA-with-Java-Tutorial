@@ -395,6 +395,7 @@ public class BinaryProblems {
         return -1;
     }
 
+    // this will not work for duplicate value
     public int getPivot(int[] nums) {
 
         int start = 0;
