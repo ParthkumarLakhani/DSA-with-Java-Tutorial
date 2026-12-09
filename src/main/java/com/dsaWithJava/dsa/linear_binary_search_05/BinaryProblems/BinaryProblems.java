@@ -465,5 +465,26 @@ public class BinaryProblems {
     }
 
 
+    // Find the Rotation count in rotated sorted array
+    public int rotationCount(int[] ary){
 
+        int count = getPivot(ary);
+        // if count = -1 it means that ary is not rotated
+        //rotation of array is nothing but the rotation of start to pivot element. that's why add +1.
+
+        return count + 1;
+    }
+
+
+    //LeetCode 410
+    public int splittedArray(int[] nums, int k) {
+
+        return -1;
+    }
+
+    //LeetCode 410 optimized
+    public int splitArray(int[] nums, int k) {
+
+        return -1;
+    }
 }
