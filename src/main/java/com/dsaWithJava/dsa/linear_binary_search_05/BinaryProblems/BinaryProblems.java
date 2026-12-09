@@ -488,7 +488,8 @@ public class BinaryProblems {
         return -1;
     }
 
-    //matrix
+
+    // matrix (2D Ary)
     public void searchInMatrix(){
 
 		int[][] ary = {
@@ -510,7 +511,7 @@ public class BinaryProblems {
 //         above code will take n^2
 
 
-        // since, i know the matrix is sorted. please try to reduce search comparison.
+        // since, i know the matrix is sorted(row sorted and column sorted). please try to reduce search comparison.
         for (int i = 0, j = ary.length -1; i <= j; ) {
             if(ary[i][j] == target){
                 System.out.println("Target Present at: "+ i +" " + j);
@@ -526,5 +527,82 @@ public class BinaryProblems {
         // now it take n
 
     }
+
+    //sorted matrix
+    public int[] sortedMatrix(int[][] ary, int target){
+        // How can you approach
+        int rows = ary.length;
+        int cols = ary[0].length; // be cautions, matrix may be empty
+
+        if(rows == 1){
+            return binarySearchInMatrix(ary,target,0,0,cols -1);
+        }
+
+        int rStart = 0;
+        int rEnd = rows - 1;
+        int cMid = cols / 2;
+
+        // run the loop till 2 rows remaining
+        while (rStart< (rEnd - 1)){ //while this is true it will have more than
+            int mid = rStart + (rEnd - rStart) / 2;
+
+            if(ary[mid][cMid] == target){
+                return new int[]{mid,cMid};
+            }
+            if(ary[mid][cMid] < target){
+                rStart = mid;
+            }else {
+                rEnd = mid;
+            }
+        }
+
+        //now we have two rows
+        // check weather the target is in the cols of 2 rows
+        if(ary[rStart][cMid] == target){
+            return new int[]{rStart, cMid};
+        }
+        if(ary[rStart+1][cMid] == target){
+            return new int[]{rStart+1, cMid};
+        }
+
+        //search in 1st half
+        if(target <= ary[rStart][cMid-1]){
+            return binarySearchInMatrix(ary,target,rStart,0,cMid-1);
+        }
+        //search in 2nd half
+        if(target >= ary[rStart][cMid+1] && target <= ary[rStart][cols - 1] ){
+            return binarySearchInMatrix(ary,target,rStart,cMid+1,cols-1);
+        }
+        //search in 3rd half
+        if(target <= ary[rStart+1][cMid-1]){
+            return binarySearchInMatrix(ary,target,rStart + 1,0,cMid-1);
+        }
+        //search in 4th half
+        if(target <= ary[rStart+1][cMid+1]){
+            return binarySearchInMatrix(ary,target,rStart+1,cMid+1,cols-1);
+        }
+
+
+        return new int[]{-1,-1};
+    }
+
+    //search in the row provided between the cols provided
+    public int[] binarySearchInMatrix(int[][] matrix, int target, int row, int cStart, int cEnd){
+
+        while (cStart<=cEnd){
+            int mid = cStart + (cEnd - cStart) / 2;
+
+            if(matrix[row][mid] == target){
+                return new int[]{row, mid};
+            }
+            if(matrix[row][mid] < target){
+                cStart = mid + 1;
+            }else {
+                cEnd = mid - 1;
+            }
+        }
+        return new int[]{-1,-1};
+    }
+
 
 }
