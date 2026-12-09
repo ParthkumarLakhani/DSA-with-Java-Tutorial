@@ -487,4 +487,44 @@ public class BinaryProblems {
 
         return -1;
     }
+
+    //matrix
+    public void searchInMatrix(){
+
+		int[][] ary = {
+				{10,20,30,40},
+				{15,25,35,45},
+				{28,29,37,49},
+				{33,34,38,50}
+		};
+		int target = 37;
+
+		for (int i = 0; i < ary.length; i++) {
+			for (int j = 0; j < ary.length; j++) {
+				if (ary[i][j] == target){
+					System.out.println("Target Present at: "+ i +" " + j);
+					break;
+				}
+			}
+		}
+//         above code will take n^2
+
+
+        // since, i know the matrix is sorted. please try to reduce search comparison.
+        for (int i = 0, j = ary.length -1; i <= j; ) {
+            if(ary[i][j] == target){
+                System.out.println("Target Present at: "+ i +" " + j);
+                break;
+            }
+            if(ary[i][j] > target){
+                j--;
+            }
+            if(target > ary[i][j]){
+                i++;
+            }
+        }
+        // now it take n
+
+    }
+
 }
