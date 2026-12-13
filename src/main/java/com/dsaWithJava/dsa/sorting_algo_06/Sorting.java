@@ -1,17 +1,30 @@
 package com.dsaWithJava.dsa.sorting_algo_06;
 
 public class Sorting {
+
     /*
-     Bubble sort
+        Bubble Sort repeatedly compares two adjacent elements
+        and swaps them if they are in the wrong order.
 
-     time complexity
-     best case : n
-     worst case : n^2
+        Steps:
+        1. Start from the first element of the array.
+        2. Compare the current element with the next element.
+        3. If the current element is greater than the next element,
+           swap them (for ascending order).
+        4. Move to the next pair of adjacent elements.
+        5. Repeat until the end of the array.
+        6. After each pass, the largest unsorted element moves
+           to its correct position at the end.
+        7. Repeat the process until the array is sorted.
 
-     space
-     1
-     */
+        Time Complexity:
+            Best Case: O(n)       (when array is already sorted and optimized with a swap flag)
+            Average Case: O(n²)
+            Worst Case: O(n²)     (when array is in reverse order)
 
+        Space Complexity:
+            O(1)                  (In-place sorting)
+    */
     public static void bubbleSort(int[] ary){
 
         boolean swapped;
@@ -37,5 +50,57 @@ public class Sorting {
         }
 
     }
+
+
+    /*
+        Working on sorting array [Ascending / Descending]
+
+        Selection Sort repeatedly finds the smallest element(or largest element) from the unsorted portion of the array and places it at its correct position.
+
+        Steps:
+        1. Start from the first element of the array.
+        2. Assume the current element is the smallest element.
+        3. Compare it with all remaining elements in the array.
+        4. If a smaller element is found, update the minimum index.
+        5. After completing the iteration, swap the smallest
+           element with the current element.
+        6. Move to the next position.
+        7. Repeat the process until the array is sorted.
+
+        Time Complexity:
+            Best Case: O(n²)
+            Average Case: O(n²)
+            Worst Case: O(n²)
+
+        Space Complexity:
+            O(1) (In-place sorting)
+    */
+    public static void selectionSort(int[] ary){
+        for (int i = 0; i < ary.length; i++) {
+            //find the max element in the remaining array and swapp with correct index
+            int last = ary.length - i -1;
+            int maxIndex = getMaxIndex(ary, 0, last);
+            swapped(ary, maxIndex, last);
+        }
+    }
+
+    private static int getMaxIndex(int[] ary, int start, int end) {
+        int max = start;
+
+        for (int i = start; i <= end; i++) {
+            if(ary[max] < ary[i]){
+                max = i;
+            }
+        }
+
+        return max;
+    }
+
+    public static void swapped(int[] ary, int first, int second){
+        int temp = ary[first];
+        ary[first] = ary[second];
+        ary[second]= temp;
+    }
+
 
 }
