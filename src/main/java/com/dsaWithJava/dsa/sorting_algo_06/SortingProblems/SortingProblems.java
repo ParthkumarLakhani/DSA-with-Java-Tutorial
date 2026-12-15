@@ -1,6 +1,8 @@
 package com.dsaWithJava.dsa.sorting_algo_06.SortingProblems;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class SortingProblems {
 
@@ -27,6 +29,33 @@ public class SortingProblems {
             int temp = ary[first];
             ary[first] = ary[second];
             ary[second]= temp;
+    }
+
+
+    //Leetcode 448
+    public List<Integer> findDisappearedNumbers(int[] nums) {
+
+        int i = 0;
+
+        while (i<nums.length){
+            if(nums[i] != nums[nums[i] - 1]){
+                swapped(nums, i, nums[i] - 1);
+            }else {
+                i++;
+            }
+        }
+
+        System.out.println(Arrays.toString(nums));
+
+        List<Integer> newList = new ArrayList<>();
+
+        for (int j = 0; j < nums.length; j++) {
+            if (nums[j] != j+1){
+                newList.add(j+1);
+            }
+        }
+
+        return newList;
     }
 
 }
