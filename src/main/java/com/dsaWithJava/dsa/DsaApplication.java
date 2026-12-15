@@ -10,7 +10,7 @@ public class DsaApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DsaApplication.class, args);
 
-		int[] nums = {4,3,2,7,8,2,3,1};
+		int[] nums = {3,3,3,3,3};
 
 	}
 

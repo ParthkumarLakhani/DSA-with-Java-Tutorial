@@ -32,7 +32,7 @@ public class SortingProblems {
     }
 
 
-    //Leetcode 448
+    //LeetCode 448
     public List<Integer> findDisappearedNumbers(int[] nums) {
 
         int i = 0;
@@ -56,6 +56,26 @@ public class SortingProblems {
         }
 
         return newList;
+    }
+
+
+    //LeetCode 287
+    public int findDuplicate(int[] nums) {
+
+        int i = 0;
+        for (; i < nums.length;) {
+            if (i != nums[i] - 1){
+                if(nums[i] == nums[nums[i]-1]){
+                    break;
+                }else {
+                    swapped(nums,i,nums[i] - 1);
+                }
+            }else {
+                i++;
+            }
+        }
+
+        return nums[i];
     }
 
 }
