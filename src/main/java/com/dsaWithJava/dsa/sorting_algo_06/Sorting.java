@@ -141,13 +141,23 @@ public class Sorting {
             known, continuous range with no duplicates.
     */
 
-    public static void cyclicSort(int[] ary){
-        for (int i = 0; i < ary.length; i++) {
-           recursionFun(ary,i);
+//    public static void cyclicSort(int[] ary){
+//        for (int i = 0; i < ary.length; i++) {
+//           recursionFun(ary,i);
+//        }
+//        System.out.println(Arrays.toString(ary));
+//    }
+    public static void cyclicSort(int[] ary) {
+        for (int i = 0; i < ary.length; ) {
+            if (i != ary[i] - 1) {
+                swapped(ary, i, ary[i] - 1);
+            } else {
+                i++;
+            }
         }
-
         System.out.println(Arrays.toString(ary));
     }
+
     //recursion --> this fun create bcz to know checking index in right position or not
     public static void recursionFun(int[] ary, int first){
         if(first != ary[first] - 1){
