@@ -139,6 +139,31 @@ public class SortingProblems {
         return newNum;
     }
 
+
+    //LeetCode 41
+    public int firstMissingPositive(int[] nums) {
+        int i = 0;
+
+        for (;i<nums.length;){
+            if(nums[i] > 0 && nums[i] <= nums.length && nums[i] != nums[nums[i] -1]){
+                swapped(nums,i,nums[i] -1);
+            }else {
+                i++;
+            }
+        }
+
+        System.out.println(Arrays.toString(nums));
+
+        int j = 0;
+        for (; j < nums.length; j++) {
+            if (j+1 != nums[j]){
+                return j+1;
+            }
+        }
+
+        return nums.length+1;
+    }
+
 }
 
 
