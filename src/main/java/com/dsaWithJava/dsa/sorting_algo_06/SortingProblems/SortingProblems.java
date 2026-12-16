@@ -2,6 +2,7 @@ package com.dsaWithJava.dsa.sorting_algo_06.SortingProblems;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 public class SortingProblems {
@@ -76,6 +77,37 @@ public class SortingProblems {
         }
 
         return nums[i];
+    }
+
+
+    // LeetCode 442
+    public List<Integer> findDuplicates(int[] nums) {
+
+        List<Integer> list = new ArrayList<>();
+
+        int i = 0;
+        for (; i < nums.length;) {
+            if( i != nums[i] - 1){
+                if( nums[i] ==  nums[nums[i]-1] ){
+                    i++;
+                }else {
+                    swapped(nums,i, nums[i] - 1);
+                }
+            }else {
+                i++;
+            }
+        }
+
+
+        for (int j = 0; j < nums.length; j++) {
+            if(j != nums[j]-1){
+                list.add(nums[j] );
+            }
+        }
+
+        list.sort(Comparator.naturalOrder());
+
+        return list;
     }
 
 }
