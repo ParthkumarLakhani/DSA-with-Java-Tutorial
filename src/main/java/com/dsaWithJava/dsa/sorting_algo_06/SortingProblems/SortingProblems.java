@@ -110,6 +110,35 @@ public class SortingProblems {
         return list;
     }
 
+
+    //LeetCode 645
+    public int[] findErrorNums(int[] nums) {
+        int i = 0;
+        for (; i < nums.length;) {
+            if(i != nums[i] -1){
+                if(nums[i] == nums[nums[i] - 1]){
+                    i++;
+                }else {
+                    swapped(nums,i,nums[i]-1);
+                }
+            }else {
+                i++;
+            }
+        }
+
+        int[] newNum = new int[2];
+
+        for (int j = 0; j < nums.length; j++) {
+            if(j != nums[j]-1){
+                newNum[0]=nums[j];
+                newNum[1]= j+1;
+            }
+        }
+
+
+        return newNum;
+    }
+
 }
 
 

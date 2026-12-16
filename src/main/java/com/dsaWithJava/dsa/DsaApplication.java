@@ -15,7 +15,7 @@ public class DsaApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DsaApplication.class, args);
 
-		int[] nums = {1};
+		int[] nums = {1,2,2,4};
 		/*
 		i = 7  and val = 7
 		7,3,2,4,8,2,3,1
@@ -29,4 +29,13 @@ public class DsaApplication {
 
 
 	}
+
+
+
+	public static void swapped(int[] ary, int first, int second){
+		int temp = ary[first];
+		ary[first] = ary[second];
+		ary[second]= temp;
+	}
+
 }
