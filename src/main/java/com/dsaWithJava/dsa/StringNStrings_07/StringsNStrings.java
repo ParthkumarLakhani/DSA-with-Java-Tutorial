@@ -1,4 +1,4 @@
-package com.dsaWithJava.dsa.StringNStrings;
+package com.dsaWithJava.dsa.StringNStrings_07;
 
 public class StringsNStrings {
 
