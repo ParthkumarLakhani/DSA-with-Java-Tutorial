@@ -12,7 +12,7 @@ public class DsaApplication {
 
 		int[] nums = {7,8,9,11,12};
 
-		int sum = Recursion.factorial(5);
+		int sum = Recursion.fibonacci(6);
 		System.out.println(sum);
 	}
 
