@@ -145,4 +145,14 @@ public class LogicalPrograms {
     }
 
 
+    //Pattern
+    public static void patterns(){
+        /*
+
+         */
+
+    }
+
+
+
 }
