@@ -12,8 +12,7 @@ public class DsaApplication {
 
 		int[] nums = {7,8,9,10,11,12};
 
-		int sum = Recursion.binarySearchRecursion(nums,12,0,nums.length);
+		long sum = Recursion.fibonacci(50);
 		System.out.println(sum);
 	}
-
 }
