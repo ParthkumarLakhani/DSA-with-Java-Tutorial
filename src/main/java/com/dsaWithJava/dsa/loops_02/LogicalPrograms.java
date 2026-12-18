@@ -128,6 +128,17 @@ public class LogicalPrograms {
 
         boolean isArmStrong = false;
 
+        String str = String.valueOf(num);
+        int sum = 0;
+
+        for (int i = 0; i < str.length(); i++) {
+            sum += Math.pow(str.charAt(i),str.length());
+        }
+
+        if(sum == num){
+            isArmStrong = true;
+        }
+
         return isArmStrong;
     }
 
