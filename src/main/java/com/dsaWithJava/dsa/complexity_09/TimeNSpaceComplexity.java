@@ -228,7 +228,121 @@ public class TimeNSpaceComplexity {
 
         */
 
-    /*
+    /* 1. Linear Recursion
+
+    what is the form of linear recurrences ?
+        T(n) = T(n-c)+f(n)
+            or
+        T(n) = a1T(n-1) + a2T(n-2) + a3T(n-3) +....+akT(n-k) + f(n)
+
+        Where:
+            Variable	            Meaning
+            T(n)	            Time complexity for input size n
+            T(n-c)	            One recursive call with a smaller input
+            c	                Constant amount by which input size decreases
+            f(n)	            Work performed outside the recursive call
+          a1,a2,..,ak           Constant coefficients
+            k                   Order of recurrence
+
+            Usually, c is a positive constant.
+
+
+        How to actually solve to get complexity.
+
+        solution for fibonacci no. f(n) = f(n-1) + f(n-2)
+
+        step 1: put f(n) = α^n fof some α(alpha) constant
+
+        ==> α^n = α^n-1 + α^n-2
+        ==> α^n - α^n-1 - α^n-2 = 0
+        ==> α^2 - α - 1 = 0  divide with α^n-2.  1/α^-1  = α
+
+        Using the quadratic formula:(roots)
+            α = (1 ± √5) / 2
+            hence,
+                α1 = (1 + √5) / 2
+                   ≈ 1.618
+                α2 = (1 - √5) / 2
+                   ≈ -0.618
+
+        Step 2: f(n) = c1α1^n + c2α2^n +.... is a solution
+                       which is equal to f(n-1) + f(n-2)
+
+                 f(n) = c1((1 + √5) / 2)^n + c2((1 - √5) / 2)^n
+                      = c1(1.618)^n + c2(-0.618)^n
+
+                 The dominant root is 1.618.
+                 Therefore:
+                    T(n) = Θ(1.618^n)
+
+
+        this is by kunal
+        step 3 : is fact. means   no. of roots = no. of answer you have already
+                 here, we have 2 roots α1 n α2.
+                 hence, we should have two answer. ye we have.
+
+
+        Recursive Fibonacci:
+                Θ(1.618^n)
+
+            It is also commonly expressed as:
+                O(2^n)
+
+            Note: O(2^n) is a valid upper bound, but Θ(1.618^n) is the tighter bound.
+
+
+
+        Example:
+            Q: Equal Roots
+                f(n) = 2f(n-1) + f(n-2);
+
+                f(n) = α^n
+
+                ==> α^n = 2.α^n-1 + α^n-2
+                ==> α^n - 2.α^n-1 - α^n-2 = 0    divide with  α^n-2 both side
+                ==> α^2 - 2.α + 1 = 0    divide with  α^n-2 both side
+                ==> α = 1     here double root
+
+             In general case:
+                    if α repeted r times then,
+                        α^n, nα^n, n^2 α^n,...n^r-1.α^n        are all soulyion to the reccurence
+
+             we know that the no of roots are two, i know there should be two roots but i'm getting only one roots. so other extra roots are getting from above case bcz these are also solutions.
+
+
+             Hence, i can take two roots as: 1 , nα^n
+
+             f(n) = c1.(α^n) + c2.(nα^n)
+                  = c1 + c2.n
+
+             f(0) = 0 and f(1) = 1
+
+             therefore, f(0) = 0 = c1
+                    and f(1) = 1 = c1 + c2
+                               c2 = 1
+
+
+             f(n) = n
+
+             so,the time complexity is O(N).
+
+
+
+           There is two type of function linear recurrences
+            homogenous: recurrence relation does not have other function. like g(x)
+                        ex: f(n) = f(n-1) + f(n-2)     is homogemous equation
+
+            and non-homogeneous: when there is extra function is there it is called non-homogeneous
+                    ex: f(n) = a1.f(n-1) + a2.f(n-2) + ... + ad.f(n-d) + g(x)
+
+                then how to solve this ?
+
+                1. replace g(n) by 0 and solve usually.
+
+               ex: f(n) = 4 f(n-1) + 3^n     and       f(x) = 1.
+
+
+
 
      */
 
