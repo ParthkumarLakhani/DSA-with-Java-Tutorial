@@ -335,14 +335,60 @@ public class TimeNSpaceComplexity {
             and non-homogeneous: when there is extra function is there it is called non-homogeneous
                     ex: f(n) = a1.f(n-1) + a2.f(n-2) + ... + ad.f(n-d) + g(x)
 
-                then how to solve this ?
+                Then how to solve this ?
+                step 1. replace g(n) by 0 and solve usually.
+                   ex: f(n) = 4 f(n-1) + 3^n     and       f(x) = 1.
 
-                1. replace g(n) by 0 and solve usually.
+                       f(n) = 4.f(n-1) + 0              put 3^n = 0
+                       α^n = 4. α^n-1
+                       α^n - 4. α^n-1 = 0               divide with α^n-1
+                       α - 4 = 0
+                       α = 4
 
-               ex: f(n) = 4 f(n-1) + 3^n     and       f(x) = 1.
+                   homogenoues solution is
+                    f(n) = c1.α^n
+                    f(n) = c1.4^n
+
+                step 2. Take g(n) on one side and find particular solutions
+                    f(n) - 4.f(n-1) = 3^n
+
+                    here we need to guess something similar to g(n).
+                        if here g(n) = n^2 ,then guess a polynomial of degree 2.
+
+                        here my guess, f(n) =  c.3^n
+
+                    c.3^n - 4.c.3^n-1 = 3^n
+                    c = -3
+
+                    so, Particular solution is, pu c value in f(n) =  c.3^n
+                        f(n) = -3^n+1
+
+                step 3. (general soultions) add both solution together
+                        f(n) = c1.4^n + (-3^n+1)
+                                                    we know f(1) = 1
+                             c1.4 - 3^2 = 1
+                             c1 = 5/2
+
+
+                        f(n) = 5/2 4^n - 3^n+1
 
 
 
+
+                 Q. How do we guess a particular solutions ??
+                    1. If g(n) is exponential, guess of same type
+                        ex: g(n) = 2^n + 3^n
+                        guess: f(n) = a2^n +  b3^n
+
+                    2. If g(n) polynomial, then guess of same degree
+                        ex: g(n) = n^2 - 1
+                        guess: f(n) = an^2 + bn + c
+
+                        ex: g(n) = 2^n + n
+                        guess: f(n) = a2^n + bn + c
+
+
+                     Now let'say you guess f(n) = a.2^n  and if fails, then try with (an + b).2^n and if also fails then add degree like (an^2 + bn + c).2^n .... keep trying
 
      */
 
