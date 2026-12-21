@@ -13,6 +13,14 @@ public class DsaApplication {
 	}
 
 	public static void greeting() {
-		
+		try{
+
+
+
+
+		}catch (RuntimeException e){
+			System.out.println("RuntimeException: "+e.getMessage());
+		}
+
 	}
 }
