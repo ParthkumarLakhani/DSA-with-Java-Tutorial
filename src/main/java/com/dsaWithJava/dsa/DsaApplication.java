@@ -3,6 +3,12 @@ import com.dsaWithJava.dsa.bitwise_number_math_10.BitWiseNumberMath;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
+
 
 @SpringBootApplication
 public class DsaApplication {
@@ -14,9 +20,9 @@ public class DsaApplication {
 
 		greeting();
 
-		BitWiseNumberMath b = new BitWiseNumberMath();
-
-		System.out.println(b.ithBit(3,1));
+//		BitWiseNumberMath b = new BitWiseNumberMath();
+//
+//		System.out.println(b.ithBit(3,1));
 	}
 
 	public static void greeting() {

@@ -173,4 +173,67 @@ public class BitWiseNumberMath {
         return -1;
     }
 
+
+    /*
+    Negative form of binary number
+    1B = 8 bit
+
+    10 ==>  (0)000101(0)
+            MSB      LSB
+
+      LSB - let's weather a number is odd or even.
+      MSB(reserved bit) - let's weather a number is positive or negative  (1 represent negative, 0 represent positive)
+
+
+    -10 ==> ??
+        steps
+            take compliment of number
+            add(+) 1 to it
+        this method id also known as 2's compliment
+
+    10   00001010
+
+               1
+         11110101
+       + 00000001
+         11110110
+
+        so, -10 == 11110110 in binary. when stored in 1B data type
+
+
+    Range of Numbers
+
+    How many number store in 1B ?
+        1B means we have 8 bit, in each bit we can store either 0/1.
+        Therefore, 2^8
+                  = 256 unique numbers we can store.
+
+    But what is the actual value or number we store ?
+        we know MSB is used for the identifing +/-.
+        Actual number store in n-1. where n is bits
+        so, total = 2^7
+                  = 128
+                  which means 128 number in negative and 128 number in positive.
+
+         so we have -128 to 128 numbers.
+         but this is not correct why ? bcz in range -128 to 128 total number is 257. bcz 0 is there as well.
+         Think about one more thing, so you have 128 negative numbers. and you have one 0.
+            Then How many number are remaning in positive side ?
+            127
+
+         Q. is why should you decrease a number from positive side ? not negative ?
+            negative of 0 is not negative a negative number. that is why i reduced from positive side.
+
+         therefor actual range is -128 to 127.
+
+
+
+        Range Formula For n bits:
+
+          signed (two's complement) integers:      −(2ⁿ⁻¹) to +(2ⁿ⁻¹ − 1)
+
+          unsigned integers: 0 to 2ⁿ − 1
+
+     */
+
 }
