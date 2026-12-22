@@ -170,7 +170,7 @@ public class BitWiseNumberMath {
     //find ith bit of number
     public int ithBit(int number, int i){
 
-        return ;
+        return -1;
     }
 
 }
